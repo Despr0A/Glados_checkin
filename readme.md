@@ -24,6 +24,14 @@ GitHub Actions 实现 [GLaDOS][glados] 自动签到
 
 工作流中的定时任务使用 UTC。当前 `cron: 10 16 * * *` 对应北京时间每天 00:10。首次配置建议先手动运行，确认签到成功后再等待定时任务。
 
+GLaDOS 当前会先校验签到 challenge。脚本会自动提交 nonce 和 proof；如果接口返回 Cloudflare Turnstile 要求，GitHub Actions 的纯 HTTP 请求无法代替浏览器完成验证，请在 GLaDOS 网页中手动签到。
+
+### 本地运行
+
+1. 将登录 GLaDOS 后获取的完整 Cookie 写入仓库根目录的 `cookie.txt`，多个帐号每行一个 Cookie。
+1. 执行 `npm run main`。该命令会优先使用环境变量 `GLADOS`，未设置时读取 `cookie.txt`，因此 GitHub Actions 和本地使用同一入口。
+1. `cookie.txt` 已加入 `.gitignore`，不会被提交；不要公开 Cookie 内容。
+
 ## 高级功能
 
 1. 如有多个帐号, 可以写为多行 Secret `GLADOS`, 每行写一个 Cookie

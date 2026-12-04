@@ -1,7 +1,9 @@
 {
   "type": "module",
   "scripts": {
-    "main": "node main.js",
-    "test:local": "node local-test.js"
+    "main": "node local-main.js",
+    "main:direct": "node main.js",
+    "test:local": "node local-test.js",
+    "test": "node --test main.test.js"
   }
 }
